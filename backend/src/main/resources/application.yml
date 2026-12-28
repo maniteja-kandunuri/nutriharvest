@@ -1,0 +1,90 @@
+server:
+  port: ${BACKEND_PORT:8080}
+  error:
+    include-message: never
+    include-binding-errors: never
+
+spring:
+  application:
+    name: nutriharvest-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/nutriharvest}
+    username: ${POSTGRES_USER:nutriharvest_user}
+    password: ${POSTGRES_PASSWORD:nutriharvest_local_dev}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 25MB
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS:true}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  jwt:
+    secret: ${JWT_SECRET:NutriHarvestLocalDevSecretKeyChangeThisInProductionMinimum64CharsLong2026!}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+  admin-bootstrap:
+    email: ${ADMIN_BOOTSTRAP_EMAIL:}
+    password: ${ADMIN_BOOTSTRAP_PASSWORD:}
+    name: ${ADMIN_BOOTSTRAP_NAME:NutriHarvest Administrator}
+  razorpay:
+    enabled: ${RAZORPAY_ENABLED:false}
+    key-id: ${RAZORPAY_KEY_ID:}
+    key-secret: ${RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+  media:
+    provider: ${MEDIA_STORAGE_PROVIDER:LOCAL}
+    local-upload-dir: ${MEDIA_LOCAL_UPLOAD_DIR:/home/antigravity/nutriharvest/backend/uploads}
+    public-base-url: ${MEDIA_PUBLIC_BASE_URL:http://localhost:8080/api/v1/media/files}
+    s3:
+      bucket: ${AWS_S3_BUCKET:}
+      region: ${AWS_S3_REGION:ap-south-1}
+      access-key: ${AWS_ACCESS_KEY_ID:}
+      secret-key: ${AWS_SECRET_ACCESS_KEY:}
+    cloudinary:
+      cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+      api-key: ${CLOUDINARY_API_KEY:}
+      api-secret: ${CLOUDINARY_API_SECRET:}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:noreply@nutriharvest.example}
+  shipping:
+    provider: ${SHIPPING_PROVIDER:MANUAL}
+    shiprocket-email: ${SHIPROCKET_EMAIL:}
+    shiprocket-password: ${SHIPROCKET_PASSWORD:}
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  rate-limit:
+    auth-requests-per-minute: ${RATE_LIMIT_AUTH_RPM:30}
+    enquiry-requests-per-minute: ${RATE_LIMIT_ENQUIRY_RPM:20}

@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-forest: #173F32;
+  --color-forest-dark: #0F2B22;
+  --color-cream: #F7F3E9;
+  --color-gold: #C5A878;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FCFBF7;
+    color: #1C2320;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #173F32;
+    color: #F7F3E9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.nh-container {
+  @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
+}
+
+.nh-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-medium tracking-wide text-cream transition-all duration-300 hover:bg-forest-700 hover:shadow-lift active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.nh-btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest/25 bg-white/80 px-6 py-3 text-sm font-medium tracking-wide text-forest transition-all duration-300 hover:border-forest hover:bg-cream-100 active:scale-[0.98] disabled:opacity-50;
+}
+
+.nh-btn-gold {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium tracking-wide text-forest-900 transition-all duration-300 hover:bg-gold-soft hover:shadow-lift active:scale-[0.98] disabled:opacity-50;
+}
+
+.nh-input {
+  @apply w-full rounded-xl border border-forest/15 bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-muted/60 outline-none transition-all focus:border-forest focus:ring-2 focus:ring-forest/10;
+}
+
+.nh-label {
+  @apply block text-xs font-semibold uppercase tracking-[0.08em] text-forest/80 mb-1.5;
+}
+
+.nh-card {
+  @apply rounded-2xl border border-forest/[0.07] bg-white shadow-card;
+}
+
+.nh-hairline {
+  @apply border-forest/10;
+}
+
+.editorial-grain {
+  background-image: radial-gradient(rgba(23, 63, 50, 0.035) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #EFE8D6 25%, #F7F3E9 50%, #EFE8D6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
